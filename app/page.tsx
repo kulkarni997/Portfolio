@@ -1,69 +1,263 @@
-import Image from "next/image";
+
+const projects = [
+  {
+    name: "DevLens",
+    status: "IN PROGRESS",
+    description:
+      "An AI-powered GitHub PR review tool using Gemini, webhooks, and asynchronous job processing.",
+    stack: ["React", "Node.js", "MongoDB", "Redis", "Docker"],
+  },
+  {
+    name: "VISLESHA",
+    status: "SIH NATIONAL WINNER",
+    description:
+      "A Smart India Hackathon project built around AI-powered forensic intelligence.",
+    stack: ["Python", "Computer Vision", "OCR", "NLP"],
+  },
+  {
+    name: "Sushrutha AI",
+    status: "DEPLOYED",
+    description:
+      "An exploratory AI healthcare platform combining image analysis, voice processing, and retrieval.",
+    stack: ["Python", "FastAPI", "React", "RAG"],
+  },
+  {
+    name: "Shreyas Academy",
+    status: "DEPLOYED",
+    description:
+      "A mentorship platform built with a full-stack architecture and role-based authentication.",
+    stack: ["React", "Node.js", "Express", "MongoDB"],
+  },
+];
+
+const skills = [
+  { title: "LANGUAGES", items: ["Java", "JavaScript", "Python — learning", "SQL"] },
+  { title: "FRONTEND", items: ["React", "Next.js", "Tailwind CSS", "Responsive UI"] },
+  { title: "BACKEND", items: ["Node.js", "Express", "REST APIs", "Authentication"] },
+  { title: "DATA & INFRA", items: ["MongoDB", "PostgreSQL", "Redis", "Docker"] },
+  { title: "AI / ML", items: ["Python data stack", "ML fundamentals", "Gemini API", "RAG"] },
+  { title: "DEVELOPMENT", items: ["Git & GitHub", "Webhooks", "BullMQ", "CI/CD"] },
+  { title: "CORE CS", items: ["DSA in Java", "DBMS", "Operating Systems", "Networking"] },
+  { title: "CURRENTLY EXPLORING", items: ["Generative AI", "LLMs", "AI agents", "Cloud AI"] },
+];
+
+function SectionTitle({
+  number,
+  first,
+  second,
+}: {
+  number: string;
+  first: string;
+  second: string;
+}) {
+  return (
+    <div className="section-title">
+      <span className="section-number">{number}</span>
+      <h2>
+        {first} <em>{second}</em>
+      </h2>
+      <div className="title-line" />
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main>
+      <header className="navbar">
+        <a className="brand" href="#home">
+          <span /> SRUSHTI KULKARNI
+        </a>
+        <nav>
+          {["About", "Skills", "Achievements", "Projects", "Education"].map(
+            (item) => (
+              <a key={item} href={`#${item.toLowerCase()}`}>
+                {item}
+              </a>
+            )
+          )}
+        </nav>
+      </header>
+
+      <section id="home" className="hero">
+        <div className="hero-left">
+          <span className="availability">OPEN TO LEARNING & BUILDING</span>
+
+          <div className="portrait">
+            {/* Add your portrait as public/profile.jpg */}
+            <img src="/profile.jpg" alt="Srushti Kulkarni" />
+          </div>
+
+          <span className="hero-tag">FULL-STACK · AI/ML · SIH WINNER</span>
+          <span className="scroll-note">SCROLL ↓</span>
+        </div>
+
+        <div className="hero-right">
+          <span className="eyebrow">SOFTWARE · AI · EXPERIMENTATION</span>
+          <h1>
+            Software
+            <br />
+            <em>Developer</em>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="hero-description">
+            Building full-stack applications and exploring how AI can solve
+            practical problems — from reliable backend systems to
+            experiments with machine learning and large language models.
           </p>
+
+          <div className="social-lines">
+            <a href="https://github.com/kulkarni997" target="_blank" rel="noreferrer">
+              <span>GH:</span> kulkarni997 ↗
+            </a>
+            <a href="mailto:srushtikulkarni528@gmail.com">
+              <span>EM:</span> srushtikulkarni528@gmail.com ↗
+            </a>
+            <a
+              href="https://www.linkedin.com/in/srushtikulkarni05"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>IN:</span> srushtikulkarni05 ↗
+            </a>
+          </div>
+
+          <div className="hero-actions">
+            <a className="button button-primary" href="#projects">
+              VIEW PROJECTS
+            </a>
+            <a className="button button-outline" href="#contact">
+              CONTACT ME
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+      </section>
+
+      <section id="about" className="section">
+        <SectionTitle number="01" first="About" second="Me" />
+        <div className="about-layout">
+          <p className="about-copy">
+            I&apos;m a final-year Computer Science student and full-stack
+            developer who enjoys turning ideas into working products. My
+            experience spans web applications, APIs, authentication, and
+            asynchronous processing. After winning the Smart India Hackathon
+            finals with Team Kaizen7, I became even more interested in
+            building technology around real-world problems. I&apos;m currently
+            strengthening my Python and machine learning foundations while
+            exploring Generative AI and LLM-based applications through
+            hands-on projects.
+          </p>
+          <div className="stats-grid">
+            <div className="stat"><strong>SIH</strong><span>NATIONAL WINNER</span></div>
+            <div className="stat"><strong>4+</strong><span>PROJECTS</span></div>
+            <div className="stat"><strong>Full-stack</strong><span>DEVELOPMENT</span></div>
+            <div className="stat"><strong>AI + LLMs</strong><span>CURRENT FOCUS</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" className="section">
+        <SectionTitle number="02" first="Skills &" second="Stack" />
+        <div className="skills-grid">
+          {skills.map((group) => (
+            <div className="skill-cell" key={group.title}>
+              <h3>{group.title}</h3>
+              {group.items.map((item) => <p key={item}>{item}</p>)}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="achievements" className="section">
+        <SectionTitle number="03" first="Achieve" second="ments" />
+        <article className="achievement-card">
+          <span className="achievement-badge">NATIONAL WINNER</span>
+          <h3>Smart India Hackathon</h3>
+          <p>
+            Won the SIH finals as part of Team Kaizen7. The experience involved
+            collaborating on a team project and building technology for a
+            real-world problem statement.
+          </p>
+        </article>
+        <div className="achievement-grid">
+          <article className="mini-card">
+            <strong>01</strong><h3>Team Collaboration</h3>
+            <p>Working with a team to turn project ideas into demos.</p>
+          </article>
+          <article className="mini-card">
+            <strong>04+</strong><h3>Hands-on Projects</h3>
+            <p>Building and deploying full-stack and AI-focused applications.</p>
+          </article>
+          <article className="mini-card">
+            <strong>Ongoing</strong><h3>AI Learning</h3>
+            <p>Developing practical foundations in ML and Generative AI.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" className="section">
+        <SectionTitle number="04" first="Featured" second="Projects" />
+        <div className="projects-list">
+          {projects.map((project) => (
+            <article className="project-row" key={project.name}>
+              <div className="project-name">
+                <span>● {project.status}</span>
+                <h3>{project.name}</h3>
+              </div>
+              <p>{project.description}</p>
+              <div className="project-stack">
+                {project.stack.map((tech) => <span key={tech}>{tech}</span>)}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="education" className="section">
+        <SectionTitle number="05" first="Educa" second="tion" />
+        <div className="timeline-row">
+          <span>2023 — 2027</span>
+          <div>
+            <h3>B.Tech, Computer Science</h3>
+            <p>Sharnbasva University</p>
+          </div>
+        </div>
+        <div className="timeline-row">
+          <span>ONGOING</span>
+          <div>
+            <h3>Self-directed learning</h3>
+            <p>DSA, core CS, Python, machine learning, and Generative AI.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="section contact-section">
+        <SectionTitle number="06" first="Get In" second="Touch" />
+        <h2 className="contact-heading">
+          Let&apos;s build something
+          <br />
+          <em>meaningful</em>, together.
+        </h2>
+        <div className="contact-links">
+          <a href="mailto:srushtikulkarni528@gmail.com">
+            <span>EMAIL</span><strong>srushtikulkarni528@gmail.com ↗</strong>
+          </a>
+          <a href="https://github.com/kulkarni997" target="_blank" rel="noreferrer">
+            <span>GITHUB</span><strong>github.com/kulkarni997 ↗</strong>
           </a>
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href="https://www.linkedin.com/in/srushtikulkarni05"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noreferrer"
           >
-            Documentation
+            <span>LINKEDIN</span><strong>linkedin.com/in/srushtikulkarni05 ↗</strong>
           </a>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <footer className="footer">
+        <span>SRUSHTI KULKARNI</span>
+        <span>2026</span>
+      </footer>
+    </main>
   );
 }
